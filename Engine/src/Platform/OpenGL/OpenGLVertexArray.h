@@ -1,8 +1,8 @@
 ﻿#pragma once
 
-#include "Ripple/Renderer/VertexArray.h"
+#include "Phanes/Renderer/VertexArray.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	class OpenGLVertexArray : public VertexArray
 	{

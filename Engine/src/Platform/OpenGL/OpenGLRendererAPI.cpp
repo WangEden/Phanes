@@ -1,26 +1,26 @@
-﻿#include "hzpch.h"
-#include "Ripple/Renderer/RendererAPI.h"
+﻿#include "PhanesPCH.h"
+#include "Phanes/Renderer/RendererAPI.h"
 
 #include <glad/glad.h>
 
-namespace Ripple {
+namespace Phanes {
 
 	static void OpenGLLogMessage(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, const GLchar* message, const void* userParam)
 	{
 		switch (severity)
 		{
 			case GL_DEBUG_SEVERITY_HIGH:
-				RP_CORE_ERROR("[OpenGL Debug HIGH] {0}", message);
-				RP_CORE_ASSERT(false, "GL_DEBUG_SEVERITY_HIGH");
+				PH_CORE_ERROR("[OpenGL Debug HIGH] {0}", message);
+				PH_CORE_ASSERT(false, "GL_DEBUG_SEVERITY_HIGH");
 				break;
 			case GL_DEBUG_SEVERITY_MEDIUM:
-				RP_CORE_WARN("[OpenGL Debug MEDIUM] {0}", message);
+				PH_CORE_WARN("[OpenGL Debug MEDIUM] {0}", message);
 				break;
 			case GL_DEBUG_SEVERITY_LOW:
-				RP_CORE_INFO("[OpenGL Debug LOW] {0}", message);
+				PH_CORE_INFO("[OpenGL Debug LOW] {0}", message);
 				break;
 			case GL_DEBUG_SEVERITY_NOTIFICATION:
-				// RP_CORE_TRACE("[OpenGL Debug NOTIFICATION] {0}", message);
+				// PH_CORE_TRACE("[OpenGL Debug NOTIFICATION] {0}", message);
 				break;
 		}
 	}
@@ -62,7 +62,7 @@ namespace Ripple {
 		GLenum error = glGetError();
 		while (error != GL_NO_ERROR)
 		{
-			RP_CORE_ERROR("OpenGL Error: {0}", error);
+			PH_CORE_ERROR("OpenGL Error: {0}", error);
 			error = glGetError();
 		}
 

@@ -1,11 +1,11 @@
 ﻿#pragma once
 
-#include "Ripple/Renderer/Shader.h"
+#include "Phanes/Renderer/Shader.h"
 #include <glad/glad.h>
 
 #include "OpenGLShaderUniform.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	class OpenGLShader : public Shader
 	{
@@ -84,7 +84,7 @@ namespace Ripple {
 		virtual const ShaderUniformBufferDeclaration& GetVSMaterialUniformBuffer() const override { return *m_VSMaterialUniformBuffer; }
 		virtual const ShaderUniformBufferDeclaration& GetPSMaterialUniformBuffer() const override { return *m_PSMaterialUniformBuffer; }
 		virtual const ShaderResourceList& GetResources() const override { return m_Resources; }
-		RendererID m_RendererID;
+		RendererID m_RendererID = 0;
 		bool m_Loaded = false;
 		bool m_IsCompute = false;
 

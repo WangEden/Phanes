@@ -2,15 +2,15 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Build Sandbox", 
-            "type": "shell",
-            "command": "msbuild",
+            "label": "Build Phanes",
+            "type": "process",
+            "command": "powershell.exe",
             "args": [
-                "HazelX.sln",
-                "/t:Sandbox",
-                "/p:Configuration=Debug",
-                "/p:Platform=x64"
+                "-NoProfile",
+                "-Command",
+                "$ErrorActionPreference = 'Stop'; $msbuild = & (Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio/Installer/vswhere.exe') -latest -products * -requires Microsoft.Component.MSBuild -find 'MSBuild/**/Bin/MSBuild.exe' | Select-Object -First 1; & $msbuild Phanes.sln /t:Build /p:Configuration=Debug /p:Platform=x64; exit $LASTEXITCODE"
             ],
+            "options": { "cwd": "${workspaceFolder}" },
             "group": {
                 "kind": "build",
                 "isDefault": true

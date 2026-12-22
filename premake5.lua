@@ -1,6 +1,6 @@
 -- premake5.lua
 
-workspace "Ripple"
+workspace "Phanes"
     architecture "x64"
     startproject "Editor"
 
@@ -38,6 +38,7 @@ group "Core"
 project "Engine"
     location "Engine"
     kind "StaticLib"
+    targetname "Phanes"
     language "C++"
     cppdialect "C++17"
     staticruntime "on"
@@ -46,8 +47,8 @@ project "Engine"
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
 
     filter "system:windows"
-        pchheader "hzpch.h"
-        pchsource "Engine/src/hzpch.cpp"
+        pchheader "PhanesPCH.h"
+        pchsource "Engine/src/PhanesPCH.cpp"
 
     files
     {
@@ -109,8 +110,8 @@ project "Engine"
 
         defines
         {
-            "RP_PLATFORM_WINDOWS",
-            -- "RP_BUILD_DLL",
+            "PH_PLATFORM_WINDOWS",
+            -- "PH_BUILD_DLL",
             "GLFW_INCLUDE_NONE",
             "YAML_CPP_STATIC_DEFINE",
         }
@@ -127,22 +128,22 @@ project "Engine"
         }
         defines
         {
-            "RP_PLATFORM_MACOS",
+            "PH_PLATFORM_MACOS",
             "GLFW_INCLUDE_NONE"
         }
 
     filter "configurations:Debug"
-        defines "RP_DEBUG"
+        defines "PH_DEBUG"
         runtime "Debug"
         symbols "on"
 
     filter "configurations:Release"
-        defines "RP_RELEASE"
+        defines "PH_RELEASE"
         runtime "Release"
         optimize "on"
 
     filter "configurations:Dist"
-        defines "RP_DIST"
+        defines "PH_DIST"
         runtime "Release"
         optimize "on"
     
@@ -158,12 +159,26 @@ project "ScriptCore"
 	{
 		"%{prj.name}/src/**.cs", 
 	}
+
+local function addExampleApp()
+    project "ExampleApp"
+        location "ExampleApp"
+        kind "SharedLib"
+        language "C#"
+        targetdir "Editor/assets/scripts"
+        objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
+        files { "%{prj.name}/src/**.cs" }
+        links { "ScriptCore" }
+end
+
+addExampleApp()
 group ""
 
 group "Tools"
 project "Editor"
     location "Editor"
     kind "ConsoleApp"
+    targetname "PhanesEditor"
     language "C++"
     cppdialect "C++17"
     staticruntime "on"
@@ -204,8 +219,8 @@ project "Editor"
 
         defines
         {
-            "RP_DEBUG",
-            "RP_PLATFORM_WINDOWS"
+            "PH_DEBUG",
+            "PH_PLATFORM_WINDOWS"
         }
 
         postbuildcommands 
@@ -229,8 +244,8 @@ project "Editor"
 
         defines 
         {
-            "RP_RELEASE",
-            "RP_PLATFORM_WINDOWS"
+            "PH_RELEASE",
+            "PH_PLATFORM_WINDOWS"
         }
 
         postbuildcommands 
@@ -254,8 +269,8 @@ project "Editor"
 
         defines 
         {
-            "RP_DIST",
-            "RP_PLATFORM_WINDOWS"
+            "PH_DIST",
+            "PH_PLATFORM_WINDOWS"
         }
 
         postbuildcommands 
@@ -273,7 +288,7 @@ project "Editor"
 		}
 
     filter "system:macosx"
-        defines { "RP_PLATFORM_MACOS" }
+        defines { "PH_PLATFORM_MACOS" }
 group ""
 
 workspace "Sandbox"
@@ -300,20 +315,4 @@ project "ScriptCore"
 		"%{prj.name}/src/**.cs", 
 	}
 
-project "ExampleApp"
-	location "ExampleApp"
-	kind "SharedLib"
-	language "C#"
-
-	targetdir ("Editor/assets/scripts")
-	objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
-
-	files 
-	{
-		"%{prj.name}/src/**.cs", 
-	}
-
-	links
-	{
-		"ScriptCore"
-	}
+addExampleApp()

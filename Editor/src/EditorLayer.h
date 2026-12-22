@@ -1,9 +1,9 @@
 ﻿#pragma once
 
-#include "Ripple.h"
+#include "Phanes.h"
 
-#include "Ripple/ImGui/ImGuiLayer.h"
-#include "Ripple/Editor/EditorCamera.h"
+#include "Phanes/ImGui/ImGuiLayer.h"
+#include "Phanes/Editor/EditorCamera.h"
 #include "imgui/imgui_internal.h"
 
 #include <glm/glm.hpp>
@@ -14,9 +14,9 @@
 
 #include <string>
 
-#include "Ripple/Editor/SceneHierarchyPanel.h"
+#include "Phanes/Editor/SceneHierarchyPanel.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	class EditorLayer : public Layer
 	{
@@ -56,7 +56,7 @@ namespace Ripple {
 
 		struct SelectedSubmesh
 		{
-			Ripple::Entity Entity;
+			Phanes::Entity Entity;
 			Submesh* Mesh = nullptr;
 			float Distance = 0.0f;
 		};

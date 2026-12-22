@@ -1,9 +1,9 @@
-﻿#include "hzpch.h"
+﻿#include "PhanesPCH.h"
 #include "OpenGLShaderUniform.h"
 
-// Copy from RippleSource
+// Adapted from Hazel
 
-namespace Ripple {
+namespace Phanes {
 
 	OpenGLShaderUniformDeclaration::OpenGLShaderUniformDeclaration(ShaderDomain domain, Type type, const std::string& name, uint32_t count)
 		: m_Type(type), m_Struct(nullptr), m_Domain(domain)

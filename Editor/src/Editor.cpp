@@ -1,23 +1,23 @@
-﻿#include <Ripple.h>
-#include <Ripple/EntryPoint.h>
+﻿#include <Phanes.h>
+#include <Phanes/EntryPoint.h>
 
 #include "EditorLayer.h"
 
-class EditorApplication : public Ripple::Application
+class EditorApplication : public Phanes::Application
 {
 public:
-	EditorApplication(const Ripple::ApplicationProps& props)
+	EditorApplication(const Phanes::ApplicationProps& props)
 		: Application(props)
 	{
 	}
 
 	virtual void OnInit() override
 	{
-		PushLayer(new Ripple::EditorLayer());
+		PushLayer(new Phanes::EditorLayer());
 	}
 };
 
-Ripple::Application* Ripple::CreateApplication()
+Phanes::Application* Phanes::CreateApplication()
 {
-	return new EditorApplication({"Editor", 1920, 1080});
+	return new EditorApplication({"Phanes Editor", 1920, 1080});
 }

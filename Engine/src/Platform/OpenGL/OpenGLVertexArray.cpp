@@ -1,30 +1,30 @@
-﻿#include "hzpch.h"
+﻿#include "PhanesPCH.h"
 #include "OpenGLVertexArray.h"
 
 #include <glad/glad.h>
 
-#include "Ripple/Renderer/Renderer.h"
+#include "Phanes/Renderer/Renderer.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	static GLenum ShaderDataTypeToOpenGLBaseType(ShaderDataType type)
 	{
 		switch (type)
 		{
-			case Ripple::ShaderDataType::Float:    return GL_FLOAT;
-			case Ripple::ShaderDataType::Float2:   return GL_FLOAT;
-			case Ripple::ShaderDataType::Float3:   return GL_FLOAT;
-			case Ripple::ShaderDataType::Float4:   return GL_FLOAT;
-			case Ripple::ShaderDataType::Mat3:     return GL_FLOAT;
-			case Ripple::ShaderDataType::Mat4:     return GL_FLOAT;
-			case Ripple::ShaderDataType::Int:      return GL_INT;
-			case Ripple::ShaderDataType::Int2:     return GL_INT;
-			case Ripple::ShaderDataType::Int3:     return GL_INT;
-			case Ripple::ShaderDataType::Int4:     return GL_INT;
-			case Ripple::ShaderDataType::Bool:     return GL_BOOL;
+			case Phanes::ShaderDataType::Float:    return GL_FLOAT;
+			case Phanes::ShaderDataType::Float2:   return GL_FLOAT;
+			case Phanes::ShaderDataType::Float3:   return GL_FLOAT;
+			case Phanes::ShaderDataType::Float4:   return GL_FLOAT;
+			case Phanes::ShaderDataType::Mat3:     return GL_FLOAT;
+			case Phanes::ShaderDataType::Mat4:     return GL_FLOAT;
+			case Phanes::ShaderDataType::Int:      return GL_INT;
+			case Phanes::ShaderDataType::Int2:     return GL_INT;
+			case Phanes::ShaderDataType::Int3:     return GL_INT;
+			case Phanes::ShaderDataType::Int4:     return GL_INT;
+			case Phanes::ShaderDataType::Bool:     return GL_BOOL;
 		}
 
-		RP_CORE_ASSERT(false, "Unknown ShaderDataType!");
+		PH_CORE_ASSERT(false, "Unknown ShaderDataType!");
 		return 0;
 	}
 
@@ -61,7 +61,7 @@ namespace Ripple {
 
 	void OpenGLVertexArray::AddVertexBuffer(const Ref<VertexBuffer>& vertexBuffer)
 	{
-		RP_CORE_ASSERT(vertexBuffer->GetLayout().GetElements().size(), "Vertex Buffer has no layout!");
+		PH_CORE_ASSERT(vertexBuffer->GetLayout().GetElements().size(), "Vertex Buffer has no layout!");
 
 		Bind();
 		vertexBuffer->Bind();

@@ -1,8 +1,8 @@
 ﻿#pragma once
 
-#include "Ripple/Renderer/RenderPass.h"
+#include "Phanes/Renderer/RenderPass.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	class OpenGLRenderPass : public RenderPass
 	{

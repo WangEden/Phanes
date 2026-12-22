@@ -1,11 +1,11 @@
-﻿#include "hzpch.h"
+﻿#include "PhanesPCH.h"
 #include "Platform/OpenGL/OpenGLBuffer.h"
 
 #include <glad/glad.h>
 
-#include "Ripple/Renderer/Renderer.h"
+#include "Phanes/Renderer/Renderer.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	// ==================================== Vertex Buffer ============================
 
@@ -16,7 +16,7 @@ namespace Ripple {
 		case VertexBufferUsage::Static:    return GL_STATIC_DRAW;
 		case VertexBufferUsage::Dynamic:   return GL_DYNAMIC_DRAW;
 		}
-		RP_CORE_ASSERT(false, "Unknown vertex buffer usage");
+		PH_CORE_ASSERT(false, "Unknown vertex buffer usage");
 		return 0;
 	}
 

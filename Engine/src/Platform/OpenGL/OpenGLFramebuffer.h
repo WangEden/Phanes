@@ -1,8 +1,8 @@
 ﻿#pragma once
 
-#include "Ripple/Renderer/Framebuffer.h"
+#include "Phanes/Renderer/Framebuffer.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	class OpenGLFramebuffer : public Framebuffer
 	{

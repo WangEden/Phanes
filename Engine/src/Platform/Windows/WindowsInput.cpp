@@ -1,10 +1,10 @@
-﻿#include "hzpch.h"
-#include "Ripple/Core/Input.h"
+﻿#include "PhanesPCH.h"
+#include "Phanes/Core/Input.h"
 #include "WindowsWindow.h"
 
-#include "Ripple/Core/Application.h"
+#include "Phanes/Core/Application.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	bool Input::IsKeyPressed(KeyCode  keycode)
 	{

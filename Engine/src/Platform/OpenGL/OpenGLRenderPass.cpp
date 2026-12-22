@@ -1,7 +1,7 @@
-﻿#include "hzpch.h"
+﻿#include "PhanesPCH.h"
 #include "OpenGLRenderPass.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	OpenGLRenderPass::OpenGLRenderPass(const RenderPassSpecification& spec)
 		: m_Specification(spec)

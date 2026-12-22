@@ -1,20 +1,20 @@
-﻿#include "hzpch.h"
+﻿#include "PhanesPCH.h"
 #include <glad/glad.h>
 #include "WindowsWindow.h"
 
-#include "Ripple/Core/Events/ApplicationEvent.h"
-#include "Ripple/Core/Events/KeyEvent.h"
-#include "Ripple/Core/Events/MouseEvent.h"
+#include "Phanes/Core/Events/ApplicationEvent.h"
+#include "Phanes/Core/Events/KeyEvent.h"
+#include "Phanes/Core/Events/MouseEvent.h"
 
 #include <imgui.h>
 
-namespace Ripple {
+namespace Phanes {
 
 	static bool s_GLFWInitialized = false; // 为了能创建多个窗口
 
 	static void GLFWErrorCallback(int error, const char* description)
 	{
-		RP_CORE_ERROR("GLFW Error ({0}): {1}", error, description);
+		PH_CORE_ERROR("GLFW Error ({0}): {1}", error, description);
 	}
 
 	Window* Window::Create(const WindowProps& props)
@@ -37,13 +37,13 @@ namespace Ripple {
 		m_Data.Width = props.Width;
 		m_Data.Height = props.Height;
 
-		RP_CORE_INFO("Creating window {0} ({1}, {2})", props.Title, props.Width, props.Height);
+		PH_CORE_INFO("Creating window {0} ({1}, {2})", props.Title, props.Width, props.Height);
 
 		if (!s_GLFWInitialized)
 		{
 			// TODO: glfwTerminate on system shutdown
 			int success = glfwInit();
-			RP_CORE_ASSERT(success, "Could  not intialize GLFW!");
+			PH_CORE_ASSERT(success, "Could  not intialize GLFW!");
 			glfwSetErrorCallback(GLFWErrorCallback);
 
 			s_GLFWInitialized = true;
@@ -54,7 +54,7 @@ namespace Ripple {
 		if (props.MaximizeWindow)
 			glfwMaximizeWindow(m_Window);
 		int status = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
-		RP_CORE_ASSERT(status, "Failed to initialize Glad!");
+		PH_CORE_ASSERT(status, "Failed to initialize Glad!");
 		glfwSetWindowUserPointer(m_Window, &m_Data);
 
 		// Set GLFW Callback

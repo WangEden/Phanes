@@ -1,9 +1,9 @@
 ﻿#pragma once
 
-#include "Ripple/Core/Buffer.h"
-#include "Ripple/Renderer/Buffer.h"
+#include "Phanes/Core/Buffer.h"
+#include "Phanes/Renderer/Buffer.h"
 
-namespace Ripple {
+namespace Phanes {
 
     class OpenGLVertexBuffer : public VertexBuffer
     {

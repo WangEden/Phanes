@@ -1,4 +1,4 @@
-﻿#include "hzpch.h"
+﻿#include "PhanesPCH.h"
 #include "OpenGLShader.h"
 
 #include <string>
@@ -7,15 +7,15 @@
 
 #include <glm/gtc/type_ptr.hpp>
 
-#include "Ripple/Renderer/Renderer.h"
+#include "Phanes/Renderer/Renderer.h"
 
-namespace Ripple {
+namespace Phanes {
 
 #define UNIFORM_LOGGING 0
 #if UNIFORM_LOGGING
-	#define RP_LOG_UNIFORM(...) RP_CORE_WARN(__VA_ARGS__)
+	#define PH_LOG_UNIFORM(...) PH_CORE_WARN(__VA_ARGS__)
 #else
-	#define RP_LOG_UNIFORM
+	#define PH_LOG_UNIFORM
 #endif
 
 	OpenGLShader::OpenGLShader(const std::string& filepath)
@@ -95,7 +95,7 @@ namespace Ripple {
 		}
 		else
 		{
-			RP_CORE_ASSERT(false, "Could not load shader!");
+			PH_CORE_ASSERT(false, "Could not load shader!");
 		}
 
 		in.close();
@@ -112,10 +112,10 @@ namespace Ripple {
 		while (pos != std::string::npos)
 		{
 			size_t eol = source.find_first_of("\r\n", pos);
-			RP_CORE_ASSERT(eol != std::string::npos, "Syntax error");
+			PH_CORE_ASSERT(eol != std::string::npos, "Syntax error");
 			size_t begin = pos + typeTokenLength + 1;
 			std::string type = source.substr(begin, eol - begin);
-			RP_CORE_ASSERT(type == "vertex" || type == "fragment" || type == "pixel" || type == "compute", "Invalid shader type specified");
+			PH_CORE_ASSERT(type == "vertex" || type == "fragment" || type == "pixel" || type == "compute", "Invalid shader type specified");
 
 			size_t nextLinePos = source.find_first_not_of("\r\n", eol);
 			pos = source.find(typeToken, nextLinePos);
@@ -312,7 +312,7 @@ namespace Ripple {
 			{
 				// Find struct
 				ShaderStruct* s = FindStruct(typeString);
-				RP_CORE_ASSERT(s, "");
+				PH_CORE_ASSERT(s, "");
 				declaration = new OpenGLShaderUniformDeclaration(domain, s, name, count);
 			}
 			else
@@ -524,7 +524,7 @@ namespace Ripple {
 	{
 		int32_t result = glGetUniformLocation(m_RendererID, name.c_str());
 		if (result == -1)
-			RP_CORE_WARN("Could not find uniform '{0}' in shader", name);
+			PH_CORE_WARN("Could not find uniform '{0}' in shader", name);
 
 		return result;
 	}
@@ -568,12 +568,12 @@ namespace Ripple {
 				std::vector<GLchar> infoLog(maxLength);
 				glGetShaderInfoLog(shaderRendererID, maxLength, &maxLength, &infoLog[0]);
 
-				RP_CORE_ERROR("Shader compilation failed:\n{0}", &infoLog[0]);
+				PH_CORE_ERROR("Shader compilation failed:\n{0}", &infoLog[0]);
 
 				// We don't need the shader anymore.
 				glDeleteShader(shaderRendererID);
 
-				RP_CORE_ASSERT(false, "Failed");
+				PH_CORE_ASSERT(false, "Failed");
 			}
 
 			shaderRendererIDs.push_back(shaderRendererID);
@@ -594,7 +594,7 @@ namespace Ripple {
 			// The maxLength includes the NULL character
 			std::vector<GLchar> infoLog(maxLength);
 			glGetProgramInfoLog(program, maxLength, &maxLength, &infoLog[0]);
-			RP_CORE_ERROR("Shader compilation failed:\n{0}", &infoLog[0]);
+			PH_CORE_ERROR("Shader compilation failed:\n{0}", &infoLog[0]);
 
 			// We don't need the program anymore.
 			glDeleteProgram(program);
@@ -644,7 +644,7 @@ namespace Ripple {
 		if (uniform->GetLocation() == -1)
 			return;
 
-		RP_CORE_ASSERT(uniform->GetLocation() != -1, "Uniform has invalid location!");
+		PH_CORE_ASSERT(uniform->GetLocation() != -1, "Uniform has invalid location!");
 
 		uint32_t offset = uniform->GetOffset();
 		switch (uniform->GetType())
@@ -674,13 +674,13 @@ namespace Ripple {
 			UploadUniformStruct(uniform, buffer.Data, offset);
 			break;
 		default:
-			RP_CORE_ASSERT(false, "Unknown uniform type!");
+			PH_CORE_ASSERT(false, "Unknown uniform type!");
 		}
 	}
 
 	void OpenGLShader::ResolveAndSetUniformArray(OpenGLShaderUniformDeclaration* uniform, Buffer buffer)
 	{
-		//RP_CORE_ASSERT(uniform->GetLocation() != -1, "Uniform has invalid location!");
+		//PH_CORE_ASSERT(uniform->GetLocation() != -1, "Uniform has invalid location!");
 
 		uint32_t offset = uniform->GetOffset();
 		switch (uniform->GetType())
@@ -710,7 +710,7 @@ namespace Ripple {
 			UploadUniformStruct(uniform, buffer.Data, offset);
 			break;
 		default:
-			RP_CORE_ASSERT(false, "Unknown uniform type!");
+			PH_CORE_ASSERT(false, "Unknown uniform type!");
 		}
 	}
 
@@ -740,7 +740,7 @@ namespace Ripple {
 			UploadUniformMat4(field.GetLocation(), *(glm::mat4*)&data[offset]);
 			break;
 		default:
-			RP_CORE_ASSERT(false, "Unknown uniform type!");
+			PH_CORE_ASSERT(false, "Unknown uniform type!");
 		}
 	}
 
@@ -913,7 +913,7 @@ namespace Ripple {
 		if (location != -1)
 			glUniform1f(location, value);
 		else
-			RP_LOG_UNIFORM("Uniform '{0}' not found!", name);
+			PH_LOG_UNIFORM("Uniform '{0}' not found!", name);
 	}
 
 	void OpenGLShader::UploadUniformFloat3(const std::string& name, const glm::vec3& values)
@@ -923,7 +923,7 @@ namespace Ripple {
 		if (location != -1)
 			glUniform3f(location, values.x, values.y, values.z);
 		else
-			RP_LOG_UNIFORM("Uniform '{0}' not found!", name);
+			PH_LOG_UNIFORM("Uniform '{0}' not found!", name);
 	}
 
 	void OpenGLShader::UploadUniformFloat4(const std::string& name, const glm::vec4& values)
@@ -933,7 +933,7 @@ namespace Ripple {
 		if (location != -1)
 			glUniform4f(location, values.x, values.y, values.z, values.w);
 		else
-			RP_LOG_UNIFORM("Uniform '{0}' not found!", name);
+			PH_LOG_UNIFORM("Uniform '{0}' not found!", name);
 	}
 
 	void OpenGLShader::UploadUniformMat4(const std::string& name, const glm::mat4& values)
@@ -943,7 +943,7 @@ namespace Ripple {
 		if (location != -1)
 			glUniformMatrix4fv(location, 1, GL_FALSE, (const float*)&values);
 		else
-			RP_LOG_UNIFORM("Uniform '{0}' not found!", name);
+			PH_LOG_UNIFORM("Uniform '{0}' not found!", name);
 	}
 
 }

@@ -1,10 +1,10 @@
 ﻿#pragma once
 
-// Copy from RippleSource
+// Adapted from Hazel
 
-#include "Ripple/Renderer/ShaderUniform.h"
+#include "Phanes/Renderer/ShaderUniform.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	class OpenGLShaderResourceDeclaration : public ShaderResourceDeclaration
 	{
@@ -67,7 +67,7 @@ namespace Ripple {
 		int32_t GetLocation() const { return m_Location; }
 		inline Type GetType() const { return m_Type; }
 		inline bool IsArray() const { return m_Count > 1; }
-		inline const ShaderStruct& GetShaderUniformStruct() const { RP_CORE_ASSERT(m_Struct, ""); return *m_Struct; }
+		inline const ShaderStruct& GetShaderUniformStruct() const { PH_CORE_ASSERT(m_Struct, ""); return *m_Struct; }
 	protected:
 		void SetOffset(uint32_t offset) override;
 	public:

@@ -1,10 +1,10 @@
 ﻿#pragma once
 
-// Copy from RippleSource
-#include "Ripple/Renderer/RendererAPI.h"
-#include "Ripple/Renderer/Texture.h"
+// Adapted from Hazel
+#include "Phanes/Renderer/RendererAPI.h"
+#include "Phanes/Renderer/Texture.h"
 
-namespace Ripple {
+namespace Phanes {
 
 	class OpenGLTexture2D : public Texture2D
 	{

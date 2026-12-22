@@ -1,10 +1,10 @@
 ﻿#pragma once
 
-#include "Ripple/Core/Window.h"
+#include "Phanes/Core/Window.h"
 
 #include <GLFW/glfw3.h>
 
-namespace Ripple {
+namespace Phanes {
 
 	class WindowsWindow : public Window
 	{

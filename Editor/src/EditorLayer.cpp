@@ -1,8 +1,8 @@
 ﻿#include "EditorLayer.h"
 
-#include "Ripple/ImGui/ImGuizmo.h"
-#include "Ripple/Renderer/Renderer2D.h"
-#include "Ripple/Script/ScriptEngine.h"
+#include "Phanes/ImGui/ImGuizmo.h"
+#include "Phanes/Renderer/Renderer2D.h"
+#include "Phanes/Script/ScriptEngine.h"
 
 #define ImGuiDockNodeFlags_PassthruDockspace ImGuiDockNodeFlags_PassthruCentralNode
 
@@ -10,7 +10,7 @@
 #define STB_TEXT_HAS_SELECTION(s) ((s)->select_start != (s)->select_end)
 #endif
 
-namespace Ripple {
+namespace Phanes {
 
 	static void ImGuiShowHelpMarker(const char* desc)
 	{
@@ -530,7 +530,7 @@ namespace Ripple {
 		ImGui::SameLine();
 		if (ImGui::ImageButton("PlayButtonExtra", (ImTextureID)m_PlayButtonTex->GetRendererID(), ImVec2(32, 32), ImVec2(0, 0), ImVec2(1, 1), ImVec4(0, 0, 0, 0), ImVec4(1.0f, 1.0f, 1.0f, 0.6f)))
 		{
-			RP_CORE_INFO("PLAY!");
+			PH_CORE_INFO("PLAY!");
 		}
 
 		//if (m_SceneState == SceneState::Edit)
@@ -552,7 +552,7 @@ namespace Ripple {
 		//ImGui::SameLine();
 		//if (ImGui::ImageButton((ImTextureID)(m_PlayButtonTex->GetRendererID()), ImVec2(32, 32), ImVec2(0, 0), ImVec2(1, 1), -1, ImVec4(0, 0, 0, 0), ImVec4(1.0f, 1.0f, 1.0f, 0.6f)))
 		//{
-		//	RP_CORE_INFO("PLAY!");
+		//	PH_CORE_INFO("PLAY!");
 		//}
 
 		ImGui::End();
@@ -599,7 +599,7 @@ namespace Ripple {
 			ImGuizmo::SetDrawlist();
 			ImGuizmo::SetRect(ImGui::GetWindowPos().x, ImGui::GetWindowPos().y, rw, rh);
 
-			bool snap = Input::IsKeyPressed(RP_KEY_LEFT_CONTROL);
+			bool snap = Input::IsKeyPressed(PH_KEY_LEFT_CONTROL);
 
 			auto& entityTransform = selection.Entity.Transform();
 			float snapValue[3] = { m_SnapValue, m_SnapValue, m_SnapValue };
@@ -642,7 +642,7 @@ namespace Ripple {
 				if (ImGui::MenuItem("Open Scene..."))
 				{
 					auto& app = Application::Get();
-					std::string filepath = app.OpenFile("Ripple Scene (*.hsc)\0*.hsc\0");
+					std::string filepath = app.OpenFile("Phanes Scene (*.hsc)\0*.hsc\0");
 					if (!filepath.empty())
 					{
 						Ref<Scene> newScene = Ref<Scene>::Create();
@@ -659,7 +659,7 @@ namespace Ripple {
 				if (ImGui::MenuItem("Save Scene..."))
 				{
 					auto& app = Application::Get();
-					std::string filepath = app.SaveFile("Ripple Scene (*.hsc)\0*.hsc\0");
+					std::string filepath = app.SaveFile("Phanes Scene (*.hsc)\0*.hsc\0");
 					SceneSerializer serializer(m_EditorScene);
 					serializer.Serialize(filepath);
 				}
@@ -695,8 +695,8 @@ namespace Ripple {
 		}
 
 		EventDispatcher dispatcher(e);
-		dispatcher.Dispatch<KeyPressedEvent>(RP_BIND_EVENT_FN(EditorLayer::OnKeyPressedEvent));
-		dispatcher.Dispatch<MouseButtonPressedEvent>(RP_BIND_EVENT_FN(EditorLayer::OnMouseButtonPressed));
+		dispatcher.Dispatch<KeyPressedEvent>(PH_BIND_EVENT_FN(EditorLayer::OnKeyPressedEvent));
+		dispatcher.Dispatch<MouseButtonPressedEvent>(PH_BIND_EVENT_FN(EditorLayer::OnMouseButtonPressed));
 	}
 
 	bool EditorLayer::OnKeyPressedEvent(KeyPressedEvent& e)
@@ -730,7 +730,7 @@ namespace Ripple {
 			}
 		}
 
-		if (Input::IsKeyPressed(RP_KEY_LEFT_CONTROL))
+		if (Input::IsKeyPressed(PH_KEY_LEFT_CONTROL))
 		{
 			switch (e.GetKeyCode())
 			{
@@ -758,7 +758,7 @@ namespace Ripple {
 	bool EditorLayer::OnMouseButtonPressed(MouseButtonPressedEvent& e)
 	{
 		auto [mx, my] = Input::GetMousePosition();
-		if (e.GetMouseButton() == RP_MOUSE_BUTTON_LEFT && !Input::IsKeyPressed(KeyCode::LeftAlt) && !ImGuizmo::IsOver())
+		if (e.GetMouseButton() == PH_MOUSE_BUTTON_LEFT && !Input::IsKeyPressed(KeyCode::LeftAlt) && !ImGuizmo::IsOver())
 		{
 			auto [mouseX, mouseY] = GetMouseViewportSpace();
 			if (mouseX > -1.0f && mouseX < 1.0f && mouseY > -1.0f && mouseY < 1.0f)
@@ -794,7 +794,7 @@ namespace Ripple {
 							{
 								if (ray.IntersectsTriangle(triangle.V0.Position, triangle.V1.Position, triangle.V2.Position, t))
 								{
-									RP_WARN("INTERSECTION: {0}, t={1}", submesh.NodeName, t);
+									PH_WARN("INTERSECTION: {0}, t={1}", submesh.NodeName, t);
 									m_SelectionContext.push_back({ entity, &submesh, t });
 									break;
 								}

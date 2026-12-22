@@ -1,10 +1,10 @@
-﻿#include "hzpch.h"
+﻿#include "PhanesPCH.h"
 #include "OpenGLFramebuffer.h"
 
-#include "Ripple/Renderer/Renderer.h"
+#include "Phanes/Renderer/Renderer.h"
 #include <glad/glad.h>
 
-namespace Ripple {
+namespace Phanes {
 	// 帧缓冲区对象 FBO
 	// 之前没有直接指定帧缓冲区的时候，默认会渲染到一个默认的帧缓冲区上，
 	// 这个默认的帧缓冲区由窗口系统创建，通常与窗口的大小相同。
@@ -48,7 +48,7 @@ namespace Ripple {
 				glCreateTextures(GL_TEXTURE_2D_MULTISAMPLE, 1, &m_ColorAttachment);
 				glBindTexture(GL_TEXTURE_2D_MULTISAMPLE, m_ColorAttachment);
 
-				// TODO: Create Ripple texture object based on format here
+				// TODO: Create Phanes texture object based on format here
 				if (m_Specification.Format == FramebufferFormat::RGBA16F)
 				{
 					glTexImage2DMultisample(GL_TEXTURE_2D_MULTISAMPLE, m_Specification.Samples, GL_RGBA16F, m_Specification.Width, m_Specification.Height, GL_FALSE);
@@ -66,7 +66,7 @@ namespace Ripple {
 				glCreateTextures(GL_TEXTURE_2D, 1, &m_ColorAttachment);
 				glBindTexture(GL_TEXTURE_2D, m_ColorAttachment);
 
-				// TODO: Create Ripple texture object based on format here
+				// TODO: Create Phanes texture object based on format here
 				if (m_Specification.Format == FramebufferFormat::RGBA16F)
 				{
 					glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA16F, m_Specification.Width, m_Specification.Height, 0, GL_RGBA, GL_FLOAT, nullptr);
@@ -104,7 +104,7 @@ namespace Ripple {
 
 			glFramebufferTexture(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, m_DepthAttachment, 0);
 
-			RP_CORE_ASSERT(glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE, "Framebuffer is incomplete!");
+			PH_CORE_ASSERT(glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE, "Framebuffer is incomplete!");
 
 			glBindFramebuffer(GL_FRAMEBUFFER, 0);
 		});

@@ -56,21 +56,21 @@
   <ItemGroup Condition=" '$(Configuration)|$(Platform)' == 'Dist|x64' ">
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="src\Ripple\Entity.cs" />
-    <Compile Include="src\Ripple\Input.cs" />
-    <Compile Include="src\Ripple\KeyCodes.cs" />
-    <Compile Include="src\Ripple\Math\Matrix4.cs" />
-    <Compile Include="src\Ripple\Math\Noise.cs" />
-    <Compile Include="src\Ripple\Math\Vector2.cs" />
-    <Compile Include="src\Ripple\Math\Vector3.cs" />
-    <Compile Include="src\Ripple\Math\Vector4.cs" />
-    <Compile Include="src\Ripple\Renderer\Color.cs" />
-    <Compile Include="src\Ripple\Renderer\Material.cs" />
-    <Compile Include="src\Ripple\Renderer\Mesh.cs" />
-    <Compile Include="src\Ripple\Renderer\MeshFactory.cs" />
-    <Compile Include="src\Ripple\Renderer\Texture2D.cs" />
-    <Compile Include="src\Ripple\Scene\Component.cs" />
-    <Compile Include="src\Ripple\SpriteRenderer.cs" />
+    <Compile Include="src\Phanes\Entity.cs" />
+    <Compile Include="src\Phanes\Input.cs" />
+    <Compile Include="src\Phanes\KeyCodes.cs" />
+    <Compile Include="src\Phanes\Math\Matrix4.cs" />
+    <Compile Include="src\Phanes\Math\Noise.cs" />
+    <Compile Include="src\Phanes\Math\Vector2.cs" />
+    <Compile Include="src\Phanes\Math\Vector3.cs" />
+    <Compile Include="src\Phanes\Math\Vector4.cs" />
+    <Compile Include="src\Phanes\Renderer\Color.cs" />
+    <Compile Include="src\Phanes\Renderer\Material.cs" />
+    <Compile Include="src\Phanes\Renderer\Mesh.cs" />
+    <Compile Include="src\Phanes\Renderer\MeshFactory.cs" />
+    <Compile Include="src\Phanes\Renderer\Texture2D.cs" />
+    <Compile Include="src\Phanes\Scene\Component.cs" />
+    <Compile Include="src\Phanes\SpriteRenderer.cs" />
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>
